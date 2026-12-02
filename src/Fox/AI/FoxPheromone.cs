@@ -1,7 +1,6 @@
-using System;
 using UnityEngine;
 
-namespace MotherMod
+namespace UIStuff.Fox
 {
     public sealed class FoxPheromone : AIModule
     {

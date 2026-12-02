@@ -3,7 +3,7 @@ using RWCustom;
 using Smoke;
 using UnityEngine;
 
-namespace MotherMod
+namespace UIStuff.Fox
 {
     internal sealed class FoxHopLook
     {
@@ -438,9 +438,7 @@ namespace MotherMod
 
         internal bool Emit(Vector2 pos, Vector2 vel, bool big, float maxLife, Color effect, Color head, int accentMode)
         {
-            var pt = AddParticle(pos, vel, Mathf.Max(1f, maxLife * Mathf.Lerp(0.3f, 1f, UnityEngine.Random.value)))
-                     as FoxHopSmokeParticle;
-            if (pt == null) return false;
+            if (AddParticle(pos, vel, Mathf.Max(1f, maxLife * Mathf.Lerp(0.3f, 1f, UnityEngine.Random.value))) is not FoxHopSmokeParticle pt) return false;
             pt.Big = big;
             pt.EffectColor = effect;
             pt.HeadColor = head;

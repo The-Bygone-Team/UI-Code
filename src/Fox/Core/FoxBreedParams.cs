@@ -2,11 +2,10 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
-using System.Text;
 using SlugBase;
 using UnityEngine;
 
-namespace MotherMod
+namespace UIStuff.Fox
 {
     public sealed class FoxBreedParams
     {

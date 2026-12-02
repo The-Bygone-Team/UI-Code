@@ -1,9 +1,8 @@
 using System;
-using System.Collections.Generic;
 using RWCustom;
 using UnityEngine;
 
-namespace MotherMod
+namespace UIStuff.Fox
 {
     internal sealed class FoxPounceAction : FoxMoveAction
     {

@@ -1,8 +1,6 @@
-using System;
 using RWCustom;
-using UnityEngine;
 
-namespace MotherMod
+namespace UIStuff.Fox
 {
     internal static class FoxPoleDestination
     {
@@ -17,8 +15,7 @@ namespace MotherMod
             if (self != null && self.creature != null
                 && FoxCritob.IsFoxType(self.creature.creatureTemplate.type))
             {
-                Fox fox = self.creature.realizedCreature as Fox;
-                if (fox != null) newDestination = fox.FilterPoleDestination(newDestination);
+                if (self.creature.realizedCreature is Fox fox) newDestination = fox.FilterPoleDestination(newDestination);
             }
             orig(self, newDestination);
         }

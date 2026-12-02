@@ -2,7 +2,7 @@ using System;
 using RWCustom;
 using UnityEngine;
 
-namespace MotherMod
+namespace UIStuff.Fox
 {
     internal static class FoxPathTieBreak
     {
@@ -37,8 +37,7 @@ namespace MotherMod
             if (self == null || self.creature == null) return chosen;
             if (!FoxCritob.IsFoxType(self.creature.creatureTemplate.type)) return chosen;
 
-            Fox fox = self.creature.realizedCreature as Fox;
-            if (fox == null) return chosen;
+            if (self.creature.realizedCreature is not Fox fox) return chosen;
 
             FoxBreedParams p = fox.P;
 

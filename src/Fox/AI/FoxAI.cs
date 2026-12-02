@@ -4,7 +4,7 @@ using RWCustom;
 using UnityEngine;
 using static CreatureTemplate.Relationship.Type;
 
-namespace MotherMod
+namespace UIStuff.Fox
 {
     public class FoxAI : ArtificialIntelligence, IUseARelationshipTracker, IReactToSocialEvents, IUseItemTracker
     {
@@ -975,8 +975,7 @@ namespace MotherMod
         {
             if (fox.room == null || creature.Room == null) return;
 
-            omniCounter++;
-            if (omniCounter < Math.Max(1, p.SenseOmniIntervalTicks)) return;
+            if (++omniCounter < Math.Max(1, p.SenseOmniIntervalTicks)) return;
             omniCounter = 0;
             omniSweep++;
 
@@ -1035,8 +1034,7 @@ namespace MotherMod
             for (int i = 0; i < tracker.CreaturesCount; i++)
             {
                 var rep = tracker.GetRep(i);
-                var st = rep?.dynamicRelationship?.state as FoxTrackedState;
-                if (st == null || st.omniChannel == null || st.omniSweep == omniSweep) continue;
+                if (rep?.dynamicRelationship?.state is not FoxTrackedState st || st.omniChannel == null || st.omniSweep == omniSweep) continue;
 
                 st.omniChannel = null;
             }
@@ -1045,8 +1043,7 @@ namespace MotherMod
         private void MarkOmni(Tracker.CreatureRepresentation rep, AbstractCreature other,
                               string channel, float score, float dist, float cap)
         {
-            var st = rep.dynamicRelationship?.state as FoxTrackedState;
-            if (st == null) return;
+            if (rep.dynamicRelationship?.state is not FoxTrackedState st) return;
 
             st.omniSweep = omniSweep;
             if (st.omniChannel == channel) return;
@@ -1057,8 +1054,7 @@ namespace MotherMod
         private void LoseOmni(AbstractCreature other, string reason)
         {
             var rep = tracker.RepresentationForCreature(other, false);
-            var st = rep?.dynamicRelationship?.state as FoxTrackedState;
-            if (st == null || st.omniChannel == null) return;
+            if (rep?.dynamicRelationship?.state is not FoxTrackedState st || st.omniChannel == null) return;
 
             st.omniChannel = null;
             st.omniSweep = omniSweep;
@@ -1227,8 +1223,7 @@ namespace MotherMod
             for (int i = 0; i < tracker.CreaturesCount; i++)
             {
                 var rep = tracker.GetRep(i);
-                var st = rep?.dynamicRelationship?.state as FoxTrackedState;
-                if (st == null || st.scentChannel == null || st.scentSweep == scentSweep) continue;
+                if (rep?.dynamicRelationship?.state is not FoxTrackedState st || st.scentChannel == null || st.scentSweep == scentSweep) continue;
                 ColdScent(rep.representedCreature, rep, st, "left_room", -1f, "");
             }
 
@@ -1640,10 +1635,7 @@ namespace MotherMod
                 obstacleMuted = false;
             }
 
-            if (GameTick % OBSTACLE_REPORT_EVERY_TICKS != 0) return;
-
-            StandardPather pather = pathFinder as StandardPather;
-            if (pather == null) return;
+            if (GameTick % OBSTACLE_REPORT_EVERY_TICKS != 0 || pathFinder is not StandardPather pather) return;
 
             MovementConnection blocked = FoxPathTieBreak.FollowPathUnfiltered(pather, creature.pos, false);
             if (blocked == default(MovementConnection)) return;
@@ -1938,8 +1930,7 @@ namespace MotherMod
         {
             src = "ok";
             if (player == null) { src = "no_player"; return 0f; }
-            PlayerState ps = player.state as PlayerState;
-            if (ps == null) { src = "not_player_state"; return 0f; }
+            if (player.state is not PlayerState ps) { src = "not_player_state"; return 0f; }
             if (creature == null || creature.world == null || creature.world.game == null
                 || creature.world.game.session == null) { src = "no_session"; return 0f; }
 
@@ -1962,19 +1953,14 @@ namespace MotherMod
         private void UpdateSocialMemoryDecay(FoxBreedParams p)
         {
             if (!p.RepEnabled || p.RepMemoryDecay <= 0f) return;
-            SocialMemory sm = (creature != null && creature.state != null) ? creature.state.socialMemory : null;
-            if (sm == null) return;
-            sm.EvenOutAllTemps(p.RepMemoryDecay);
+            creature?.state?.socialMemory?.EvenOutAllTemps(p.RepMemoryDecay);
         }
 
         void IReactToSocialEvents.SocialEvent(SocialEventRecognizer.EventID ID, Creature subjectCrit,
                                               Creature objectCrit, PhysicalObject involvedItem)
         {
             FoxBreedParams p = fox.P;
-            if (!p.RepEnabled || !p.RepMemoryFromAttacks) return;
-            if (subjectCrit == null || objectCrit == null) return;
-            if (!(subjectCrit is Player)) return;
-            if (objectCrit != fox) return;
+            if (!p.RepEnabled || !p.RepMemoryFromAttacks || subjectCrit == null || objectCrit == null || subjectCrit is not Player || objectCrit != fox) return;
 
             float severity;
             if (ID == SocialEventRecognizer.EventID.NonLethalAttackAttempt) severity = 0.05f;
@@ -1983,8 +1969,7 @@ namespace MotherMod
             else if (ID == SocialEventRecognizer.EventID.LethalAttack) severity = 1f;
             else return;
 
-            SocialMemory sm = (creature != null && creature.state != null) ? creature.state.socialMemory : null;
-            if (sm == null)
+            if (creature?.state?.socialMemory is not SocialMemory sm)
             {
                 return;
             }

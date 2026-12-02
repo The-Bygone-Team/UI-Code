@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using RWCustom;
 using UnityEngine;
 
-namespace MotherMod
+namespace UIStuff.Fox
 {
     public partial class FoxGraphics : GraphicsModule
     {
@@ -867,8 +867,7 @@ namespace MotherMod
             ComputeHeadFrame(p, timeStacker, headChunk, midChunk, rearChunk);
             DrawPartsRig(sLeaser, p, timeStacker, headChunk, midChunk, rearChunk, depth, camPos);
 
-            var tailMesh = sLeaser.sprites[SpriteTail] as TriangleMesh;
-            if (tailMesh != null)
+            if (sLeaser.sprites[SpriteTail] is TriangleMesh tailMesh)
             {
                 Vector2 tChest, tFwd, tUp; float tSign;
                 BuildPartsFrame(p, rearChunk, midChunk, headChunk, depth,
@@ -1078,8 +1077,7 @@ namespace MotherMod
 
                 if (i == SpriteTail)
                 {
-                    var tail = s as TriangleMesh;
-                    if (tail != null && tail.verticeColors != null)
+                    if (s is TriangleMesh tail && tail.verticeColors != null)
                     {
                         for (int v = 0; v < tail.verticeColors.Length; v++)
                         {

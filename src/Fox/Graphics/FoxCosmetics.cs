@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace MotherMod
+namespace UIStuff.Fox
 {
     public abstract class FoxCosmetic
     {

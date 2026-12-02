@@ -1,9 +1,8 @@
 using System;
-using System.Collections.Generic;
 using RWCustom;
 using UnityEngine;
 
-namespace MotherMod
+namespace UIStuff.Fox
 {
     internal sealed class FoxReachAction : FoxMoveAction
     {
@@ -1223,8 +1222,7 @@ namespace MotherMod
 
         private int FrontGrips()
         {
-            FoxGraphics g = fox.graphicsModule as FoxGraphics;
-            if (g == null || g.limbs == null || g.limbs.Length < 4) return 0;
+            if (fox.graphicsModule is not FoxGraphics g || g.limbs == null || g.limbs.Length < 4) return 0;
             int n = 0;
             for (int i = 0; i < 2; i++)
                 if (g.limbs[i] != null && g.limbs[i].gripCounter > 0) n++;

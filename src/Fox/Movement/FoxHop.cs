@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using RWCustom;
 using UnityEngine;
 
-namespace MotherMod
+namespace UIStuff.Fox
 {
     internal sealed class FoxHopPlanner
     {
@@ -46,9 +46,7 @@ namespace MotherMod
             }
 
             Room room = fox.RoomRef;
-            if (room == null || room.aimap == null) { Clear(); return; }
-            StandardPather pather = ai.pathFinder as StandardPather;
-            if (pather == null) { Clear(); return; }
+            if (room == null || room.aimap == null || ai.pathFinder is not StandardPather pather) { Clear(); return; }
 
             string gate = BehaviourGate(p);
             if (gate != null) { Clear(); return; }
@@ -159,8 +157,7 @@ namespace MotherMod
         internal HopFinder LaunchHere(FoxBreedParams p, out string why)
         {
             why = "no_finder_here";
-            StandardPather pather = ai.pathFinder as StandardPather;
-            if (pather == null) { why = "no_pather"; return null; }
+            if (ai.pathFinder is not StandardPather pather) { why = "no_pather"; return null; }
             IntVector2 tile = fox.abstractCreature.pos.Tile;
             PathCost.Legality ceiling = FoxPounceRouter.Ceiling(p);
             for (int i = 0; i < finders.Count; i++)
@@ -196,9 +193,8 @@ namespace MotherMod
 
         internal Vector2 LandingDirection(FoxBreedParams p, HopFinder f)
         {
-            StandardPather pather = ai.pathFinder as StandardPather;
             Room room = fox.RoomRef;
-            if (pather == null || room == null || f == null || f.BestCell == null) return Vector2.zero;
+            if (ai.pathFinder is not StandardPather pather || room == null || f == null || f.BestCell == null) return Vector2.zero;
             PathCost.Legality ceiling = FoxPounceRouter.Ceiling(p);
             PathFinder.PathingCell goal = f.BestCell;
             PathFinder.PathingCell best = goal;
