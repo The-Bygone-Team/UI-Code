@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using RWCustom;
 using UnityEngine;
 
-namespace MotherMod
+namespace UIStuff.Fox
 {
     public partial class FoxGraphics
     {
@@ -459,10 +459,7 @@ namespace MotherMod
             float squashDraw = Mathf.Lerp(lastBodySquash, bodySquash, timeStacker);
             float squeezeDraw = fox.DrawSqueezeAmount;
             float widthFac = BodyWidthFac(p, squashDraw, squeezeDraw) * HopBoingWidthFac(p, timeStacker);
-
-            var bodyStrip = sLeaser.sprites[SpriteBodyMesh] as TriangleMesh;
-            var chestStrip = sLeaser.sprites[SpriteChest] as TriangleMesh;
-            if (bodyStrip != null && chestStrip != null)
+            if (sLeaser.sprites[SpriteBodyMesh] is TriangleMesh bodyStrip && sLeaser.sprites[SpriteChest] is TriangleMesh chestStrip)
             {
                 Vector2 bEnd = rearDraw + fwdLean * chordLen;
                 Vector2 ctrl = (rearDraw + bEnd) * 0.5f + nLean * (2f * bendDraw);
@@ -1419,12 +1416,12 @@ namespace MotherMod
             {
                 case HL_TARGET:
                 case HL_NOISE:
-                {
-                    float behind;
-                    pitchTarget = LookPitchDeg(p, lookAt, out behind);
-                    yawTarget = behind * Mathf.Clamp01(p.HeadBehindYaw);
-                    break;
-                }
+                    {
+                        float behind;
+                        pitchTarget = LookPitchDeg(p, lookAt, out behind);
+                        yawTarget = behind * Mathf.Clamp01(p.HeadBehindYaw);
+                        break;
+                    }
                 case HL_SNIFF:
                     pitchTarget = p.HeadSniffPitchDeg;
                     break;

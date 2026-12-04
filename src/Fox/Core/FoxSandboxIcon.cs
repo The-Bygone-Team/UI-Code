@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using CreatureType = CreatureTemplate.Type;
 
-namespace MotherMod
+namespace UIStuff.Fox
 {
     internal static class FoxSandboxIcon
     {
@@ -92,5 +92,5 @@ namespace MotherMod
             int a = Mathf.Clamp(Mathf.RoundToInt(c.a * 255f), 0, 255);
             return $"{r:X2}{g:X2}{b:X2}{a:X2}";
         }
-}
+    }
 }

@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Text;
 using SlugBase;
 
-namespace MotherMod
+namespace UIStuff.Fox
 {
     internal static class FoxParamsMerge
     {

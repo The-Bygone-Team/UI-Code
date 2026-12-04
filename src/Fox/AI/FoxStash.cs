@@ -1,6 +1,6 @@
 using System;
 
-namespace MotherMod
+namespace UIStuff.Fox
 {
     internal static class FoxStash
     {
@@ -23,8 +23,7 @@ namespace MotherMod
             {
                 for (int i = 0; i < self.stuckObjects.Count; i++)
                 {
-                    var stick = self.stuckObjects[i] as AbstractPhysicalObject.CreatureGripStick;
-                    if (stick != null && stick.A == self && stick.B is AbstractCreature prey)
+                    if (self.stuckObjects[i] is AbstractPhysicalObject.CreatureGripStick stick && stick.A == self && stick.B is AbstractCreature prey)
                     {
                         carried = prey;
                         break;

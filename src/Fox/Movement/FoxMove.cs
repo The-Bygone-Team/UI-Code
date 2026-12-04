@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-namespace MotherMod
+namespace UIStuff.Fox
 {
     [Flags]
     internal enum FoxBodyClaim

@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using RWCustom;
 using UnityEngine;
 
-namespace MotherMod
+namespace UIStuff.Fox
 {
     public sealed class FoxSpear
     {
@@ -283,8 +283,7 @@ namespace MotherMod
                 List<PhysicalObject> list = room.physicalObjects[layer];
                 for (int j = 0; j < list.Count; j++)
                 {
-                    Spear s = list[j] as Spear;
-                    if (s == null || FreeSpearRefusal(p, s, false) != null) continue;
+                    if (list[j] is not Spear s || FreeSpearRefusal(p, s, false) != null) continue;
                     if (skipObj.Contains(s.abstractPhysicalObject)) continue;
                     candidates++;
                     float d = Vector2.Distance(fox.mainBodyChunk.pos, s.firstChunk.pos);
@@ -517,11 +516,9 @@ namespace MotherMod
         {
             base.GraphicsModuleUpdated(actuallyViewed, eu);
             if (grasps == null || grasps.Length == 0 || grasps[0] == null) return;
-            Spear s = grasps[0].grabbed as Spear;
-            if (s == null || !FoxSpear.IsOn(P)) return;
+            if (grasps[0].grabbed is not Spear s || !FoxSpear.IsOn(P)) return;
             Vector2 pos, dir;
-            FoxGraphics g = graphicsModule as FoxGraphics;
-            if (actuallyViewed && g != null && g.SpearHoldValid)
+            if (actuallyViewed && graphicsModule is FoxGraphics g && g.SpearHoldValid)
             {
                 pos = g.SpearHoldPos;
                 dir = g.SpearHoldDir;

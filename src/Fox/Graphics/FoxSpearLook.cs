@@ -1,7 +1,7 @@
 using RWCustom;
 using UnityEngine;
 
-namespace MotherMod
+namespace UIStuff.Fox
 {
     public partial class FoxGraphics
     {
@@ -287,8 +287,7 @@ namespace MotherMod
                 if (s >= 1f) spLegMode[i] = 0;
             }
 
-            Spear held = fox.HeldItem as Spear;
-            if (held == null) return;
+            if (fox.HeldItem is not Spear held) return;
             float face = sign;
             Vector2 neck = PartsNeck(p, chest, fwd);
             Vector2 neckLine = Fox.Dir(drawPositions[1, 0], drawPositions[0, 0]);

@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace MotherMod
+namespace UIStuff.Fox
 {
     internal enum FoxAscentKind
     {

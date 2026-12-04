@@ -1,10 +1,9 @@
 using System;
 using System.Collections.Generic;
-using System.Diagnostics;
 using RWCustom;
 using UnityEngine;
 
-namespace MotherMod
+namespace UIStuff.Fox
 {
     internal struct FoxBaitLine
     {
@@ -234,8 +233,7 @@ namespace MotherMod
 
         private void TickAmbushGather(FoxBreedParams p)
         {
-            if (ambushGather <= 0f) return;
-            if (ambushGatherTick >= GameTick - 1) return;
+            if (ambushGather <= 0f || ambushGatherTick >= GameTick - 1) return;
             if (move == null || move.Pounce.Running || move.Pounce.GatherRelease > 0)
             {
                 ambushGather = 0f;
@@ -532,8 +530,7 @@ namespace MotherMod
             if (obj.slatedForDeletetion) return "deleted";
             if (obj.grabbedBy.Count > 0) return "held";
             if (apo.stuckObjects.Count > 0) return "stuck";
-            Weapon w = obj as Weapon;
-            if (w != null && !(w.mode == Weapon.Mode.Free)) return "weapon_not_free";
+            if (obj is Weapon w && !(w.mode == Weapon.Mode.Free)) return "weapon_not_free";
             if (!fox.CanCarry(obj)) return "too_heavy";
             return null;
         }

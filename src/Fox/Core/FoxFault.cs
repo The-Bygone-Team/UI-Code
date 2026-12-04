@@ -1,15 +1,10 @@
-using System;
-using System.Collections.Generic;
-using System.Diagnostics;
-using System.Text;
-
-namespace MotherMod
+namespace UIStuff.Fox
 {
     internal static class FoxFault
     {
         internal static void Warn(string msg)
         {
-            if (Plugin.LogSource != null) Plugin.LogSource.LogWarning("[Mother][Fox] " + msg);
+            Plugin.LogSource?.LogWarning("[Fox] " + msg);
         }
     }
 }
