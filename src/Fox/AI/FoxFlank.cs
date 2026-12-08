@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using RWCustom;
 using UnityEngine;
 
-namespace MotherMod
+namespace UIStuff.Fox
 {
     public sealed partial class FoxFlank
     {
@@ -254,8 +254,7 @@ namespace MotherMod
             {
                 AbstractCreature ac = crits[i];
                 if (ac == null || ac == fox.abstractCreature) continue;
-                Fox m = ac.realizedCreature as Fox;
-                if (m == null || m.AI == null || m.AI.flank == null) continue;
+                if (ac.realizedCreature is not Fox m || m.AI == null || m.AI.flank == null) continue;
                 if (m.AI.flank.LeadTarget != null && !m.Consious && m.room == room)
                 {
                     m.AI.flank.StepDown(m.dead ? "died" : "stunned", fox, now, 0);

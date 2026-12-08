@@ -2,7 +2,7 @@ using System;
 using RWCustom;
 using UnityEngine;
 
-namespace MotherMod
+namespace UIStuff.Fox
 {
     public partial class Fox
     {
@@ -178,8 +178,7 @@ namespace MotherMod
                 rule = "chase_target";
                 return false;
             }
-            Fox of = other as Fox;
-            if (of == null)
+            if (other is not Fox of)
             {
                 rule = "non_fox";
                 return true;

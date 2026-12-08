@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using RWCustom;
 using UnityEngine;
 
-namespace MotherMod
+namespace UIStuff.Fox
 {
     public sealed partial class FoxFlank
     {
@@ -462,11 +462,11 @@ namespace MotherMod
                 case "direct":
                     return tPos + Dir(DegOf(fox.mainBodyChunk.pos - tPos)) * r;
                 default:
-                {
-                    Vector2 de = fox.room.MiddleOfTile(teamMouth);
-                    if ((tPos - de).sqrMagnitude > TilePx * TilePx) teamLastHerdDeg = DegOf(tPos - de);
-                    return tPos + Dir(teamLastHerdDeg + teamDeg) * (Mathf.Max(0f, p.FlankHerdGapTiles) * TilePx);
-                }
+                    {
+                        Vector2 de = fox.room.MiddleOfTile(teamMouth);
+                        if ((tPos - de).sqrMagnitude > TilePx * TilePx) teamLastHerdDeg = DegOf(tPos - de);
+                        return tPos + Dir(teamLastHerdDeg + teamDeg) * (Mathf.Max(0f, p.FlankHerdGapTiles) * TilePx);
+                    }
             }
         }
 
@@ -480,8 +480,7 @@ namespace MotherMod
 
         private float Health()
         {
-            HealthState hs = fox.State as HealthState;
-            return hs != null ? hs.health : 1f;
+            return fox.State is HealthState hs ? hs.health : 1f;
         }
 
         private bool HealthDropped()

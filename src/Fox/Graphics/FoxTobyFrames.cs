@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace MotherMod
+namespace UIStuff.Fox
 {
     public partial class FoxGraphics
     {

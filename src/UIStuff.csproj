@@ -4,8 +4,8 @@
         <TargetFramework>net48</TargetFramework>
         <LangVersion>11</LangVersion>
         <DebugType>portable</DebugType>
-        <AssemblyName>UI</AssemblyName>
-        <RootNamespace>MotherMod</RootNamespace>
+        <AssemblyName>UIStuff</AssemblyName>
+        <RootNamespace>UIStuff</RootNamespace>
     </PropertyGroup>
 
     <ItemGroup>

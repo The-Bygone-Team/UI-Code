@@ -2,7 +2,7 @@ using System;
 using System.Text;
 using UnityEngine;
 
-namespace MotherMod
+namespace UIStuff.Fox
 {
     internal enum FoxMoveHandler
     {

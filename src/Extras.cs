@@ -1,6 +1,6 @@
 using System;
 using System.Security.Permissions;
-using UnityEngine;
+using UIStuff;
 
 #pragma warning disable CS0618
 [assembly: SecurityPermission(SecurityAction.RequestMinimum, SkipVerification = true)]
@@ -10,24 +10,20 @@ internal static class Extras
 {
     private static bool _initialized;
 
-    public static On.RainWorld.hook_OnModsInit WrapInit(Action<RainWorld> loadResources)
+    public static void WrapInit(On.RainWorld.orig_OnModsInit orig, RainWorld self)
     {
-        return (orig, self) =>
+        orig(self);
+        try
         {
-            orig(self);
-
-            try
+            if (!_initialized)
             {
-                if (!_initialized)
-                {
-                    _initialized = true;
-                    loadResources(self);
-                }
+                _initialized = true;
+                Plugin.LoadResources(self);
             }
-            catch (Exception e)
-            {
-                Debug.LogException(e);
-            }
-        };
+        }
+        catch (Exception e)
+        {
+            Debug.LogException(e);
+        }
     }
 }

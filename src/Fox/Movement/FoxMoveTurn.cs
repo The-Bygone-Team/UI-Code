@@ -1,8 +1,7 @@
 using System;
-using RWCustom;
 using UnityEngine;
 
-namespace MotherMod
+namespace UIStuff.Fox
 {
     internal sealed class FoxTurnAction : FoxMoveAction
     {

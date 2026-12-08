@@ -2,7 +2,7 @@ using System;
 using RWCustom;
 using UnityEngine;
 
-namespace MotherMod
+namespace UIStuff.Fox
 {
     internal struct FoxReachVerdict
     {
@@ -881,8 +881,7 @@ namespace MotherMod
             }
             if (p.CamoBreakOnHurt)
             {
-                HealthState hs = State as HealthState;
-                if (hs != null && hs.health < p.CamoBreakHealth) return "hurt";
+                if (State is HealthState hs && hs.health < p.CamoBreakHealth) return "hurt";
             }
             return null;
         }
@@ -1433,8 +1432,7 @@ namespace MotherMod
 
         private void FollowPath(FoxBreedParams p)
         {
-            StandardPather pather = AI.pathFinder as StandardPather;
-            if (pather == null)
+            if (AI.pathFinder is not StandardPather pather)
             {
                 if (!disabled)
                 {
@@ -1490,39 +1488,39 @@ namespace MotherMod
             switch (handler)
             {
                 case FoxMoveHandler.Reach:
-                {
-                    if (move.Reach.Running) { ClearLatch("reach"); return; }
-                    var situation = new FoxMoveSituation { Conn = conn, ToTarget = Vector2.zero, Desired = Vector2.zero };
-                    FoxMoveBid bid = move.Reach.Ask(p, situation);
-                    if (bid.Ok)
                     {
-                        move.Reach.Begin(p, situation, bid);
-                        ClearLatch("reach");
-                        return;
+                        if (move.Reach.Running) { ClearLatch("reach"); return; }
+                        var situation = new FoxMoveSituation { Conn = conn, ToTarget = Vector2.zero, Desired = Vector2.zero };
+                        FoxMoveBid bid = move.Reach.Ask(p, situation);
+                        if (bid.Ok)
+                        {
+                            move.Reach.Begin(p, situation, bid);
+                            ClearLatch("reach");
+                            return;
+                        }
+                        break;
                     }
-                    break;
-                }
 
                 case FoxMoveHandler.Shortcut:
-                {
-                    if (shortcutDelay > 0)
+                    {
+                        if (shortcutDelay > 0)
+                        {
+                            break;
+                        }
+                        enteringShortCut = conn.StartTile;
+                        shortcutDelay = Math.Max(0, p.PipeReentryDelayTicks);
+                        if (conn.type == MovementConnection.MovementType.NPCTransportation)
+                        {
+                            NPCTransportationDestination = conn.destinationCoord;
+                        }
+                        ClearLatch("shortcut");
+                        return;
+                    }
+
+                case FoxMoveHandler.None:
                     {
                         break;
                     }
-                    enteringShortCut = conn.StartTile;
-                    shortcutDelay = Math.Max(0, p.PipeReentryDelayTicks);
-                    if (conn.type == MovementConnection.MovementType.NPCTransportation)
-                    {
-                        NPCTransportationDestination = conn.destinationCoord;
-                    }
-                    ClearLatch("shortcut");
-                    return;
-                }
-
-                case FoxMoveHandler.None:
-                {
-                    break;
-                }
 
                 case FoxMoveHandler.Turn:
                     break;

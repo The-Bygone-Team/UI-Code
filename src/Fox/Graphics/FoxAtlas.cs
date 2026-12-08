@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using System.IO;
 
-namespace MotherMod
+namespace UIStuff.Fox
 {
     internal static class FoxAtlas
     {

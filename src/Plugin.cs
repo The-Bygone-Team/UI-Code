@@ -1,8 +1,9 @@
 using BepInEx;
 using Fisobs.Core;
+using UIStuff.Fox;
 using UnityEngine;
 
-namespace MotherMod
+namespace UIStuff
 {
     [BepInPlugin(MOD_ID, "UI", "0.2.0")]
     [BepInDependency("slime-cubed.slugbase")]
@@ -17,7 +18,7 @@ namespace MotherMod
         {
             LogSource = base.Logger;
 
-            On.RainWorld.OnModsInit += Extras.WrapInit(LoadResources);
+            On.RainWorld.OnModsInit += Extras.WrapInit;
 
             Content.Register(FoxCritob.AllVariants());
 
@@ -73,7 +74,7 @@ namespace MotherMod
             }
         }
 
-        private void LoadResources(RainWorld rainWorld)
+        internal static void LoadResources(RainWorld rainWorld)
         {
             FoxParams.Load();
 

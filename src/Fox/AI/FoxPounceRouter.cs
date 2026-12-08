@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using RWCustom;
 using UnityEngine;
 
-namespace MotherMod
+namespace UIStuff.Fox
 {
     internal sealed class FoxPounceRouter
     {
@@ -52,8 +52,7 @@ namespace MotherMod
             Room room = fox.RoomRef;
             if (room == null || room.aimap == null) { Clear("no_room"); return; }
 
-            StandardPather pather = ai.pathFinder as StandardPather;
-            if (pather == null)
+            if (ai.pathFinder is not StandardPather pather)
             {
                 if (!unavailableLogged)
                 {

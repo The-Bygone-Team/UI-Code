@@ -5,7 +5,7 @@ using Fisobs.Sandbox;
 using UnityEngine;
 using CreatureType = CreatureTemplate.Type;
 
-namespace MotherMod
+namespace UIStuff.Fox
 {
     sealed class FoxCritob : Critob
     {

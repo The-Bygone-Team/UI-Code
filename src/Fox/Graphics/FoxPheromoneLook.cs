@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using RWCustom;
 using UnityEngine;
 
-namespace MotherMod
+namespace UIStuff.Fox
 {
     public partial class FoxGraphics
     {
@@ -334,8 +334,7 @@ namespace MotherMod
         {
             if (reached || life <= 0.05f || receiver == null || room == null) return;
             if (receiver.room != room || receiver.slatedForDeletetion) { reached = true; return; }
-            FoxGraphics rg = receiver.graphicsModule as FoxGraphics;
-            if (rg == null) return;
+            if (receiver.graphicsModule is not FoxGraphics rg) return;
             Vector2 nose;
             if (!FoxGraphics.TryPheromoneNose(receiver, out nose)) return;
             float dist = Vector2.Distance(pos, nose);
