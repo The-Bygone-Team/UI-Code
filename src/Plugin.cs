@@ -21,6 +21,8 @@ namespace MotherMod
 
             Content.Register(FoxCritob.AllVariants());
 
+            Lizards.LizardRegistry.RegisterAll();
+
             On.SandboxGameSession.SpawnEntity += SandboxGameSession_SpawnEntity;
 
             FoxStash.Register();
