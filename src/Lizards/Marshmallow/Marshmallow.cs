@@ -1,4 +1,4 @@
-namespace MotherMod.Lizards
+namespace UIStuff.Lizards
 {
     //WIP proof of concept for lizard core
     sealed class Marshmallow : CustomLizard

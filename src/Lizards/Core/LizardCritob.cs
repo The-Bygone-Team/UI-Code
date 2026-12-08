@@ -4,7 +4,7 @@ using Fisobs.Sandbox;
 using UnityEngine;
 using CreatureType = CreatureTemplate.Type;
 
-namespace MotherMod.Lizards
+namespace UIStuff.Lizards
 {
     /// <summary>
     /// Base Fisobs critob for every custom lizard.

@@ -1,4 +1,4 @@
-namespace MotherMod.Lizards
+namespace UIStuff.Lizards
 {
     abstract class CustomLizard : Lizard
     {

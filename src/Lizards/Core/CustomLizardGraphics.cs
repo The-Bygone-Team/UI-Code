@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using LizardCosmetics;
 using Watcher;
 
-namespace MotherMod.Lizards
+namespace UIStuff.Lizards
 {
     /// <summary>
     /// <see cref="AddCosmetics"/> not overridden (returns null) = vanilla's random cosmetics.

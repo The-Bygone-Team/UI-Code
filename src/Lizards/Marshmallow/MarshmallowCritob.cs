@@ -2,7 +2,7 @@ using Fisobs.Creatures;
 using UnityEngine;
 using CreatureType = CreatureTemplate.Type;
 
-namespace MotherMod.Lizards
+namespace UIStuff.Lizards
 {
 
     //THIS IS MOSTLY A WIP RIGHT NOW TO PROVE THAT THE CORE WORKS, it does work.

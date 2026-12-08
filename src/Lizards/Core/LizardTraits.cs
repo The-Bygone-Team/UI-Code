@@ -5,7 +5,7 @@ using MonoMod.Cil;
 using MonoMod.RuntimeDetour;
 using CreatureType = CreatureTemplate.Type;
 
-namespace MotherMod.Lizards
+namespace UIStuff.Lizards
 {
     [Flags]
     enum LizardTrait

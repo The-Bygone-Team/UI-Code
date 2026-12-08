@@ -1,6 +1,6 @@
 using Fisobs.Core;
 
-namespace MotherMod.Lizards
+namespace UIStuff.Lizards
 {
     /// <summary>
     /// To add a lizard: write its  <see cref="LizardCritob"/>, then add one line to <see cref="All"/>.
