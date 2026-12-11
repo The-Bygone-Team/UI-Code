@@ -12,9 +12,9 @@ namespace UIStuff.Lizards
     {
         public CustomLizardGraphics(PhysicalObject ow) : base(ow)
         {
-            var vanilla = new List<Template>(cosmetics);
+            var vanilla = cosmetics;
             int vanillaSprites = extraSprites;
-            cosmetics.Clear();
+            cosmetics = new List<Template>();
             extraSprites = 0;
 
             int? num = AddCosmetics(startOfExtraSprites);
