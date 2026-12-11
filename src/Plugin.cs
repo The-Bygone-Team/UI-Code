@@ -8,6 +8,7 @@ namespace UIStuff
     [BepInPlugin(MOD_ID, "UI", "0.2.0")]
     [BepInDependency("slime-cubed.slugbase")]
     [BepInDependency("io.github.dual.fisobs")]
+    [BepInDependency("rwmodding.coreorg.pom")]
     class Plugin : BaseUnityPlugin
     {
         private const string MOD_ID = "styxnstonez.ui";
@@ -21,6 +22,8 @@ namespace UIStuff
             On.RainWorld.OnModsInit += Extras.WrapInit;
 
             Content.Register(FoxCritob.AllVariants());
+
+            Placed.PlacedRegistry.RegisterAll();
 
             On.SandboxGameSession.SpawnEntity += SandboxGameSession_SpawnEntity;
 
