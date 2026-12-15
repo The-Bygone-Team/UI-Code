@@ -14,6 +14,9 @@ namespace UIStuff.Lizards
         WhiteCamo = 1 << 0,
         WhiteLurkAI = 1 << 1,
         ZoopTongue = 1 << 2,
+        Swimmer = 1 << 3,
+        SwimmerLurkAI = 1 << 4,
+        Red = 1 << 5,
     }
 
     // Please add to this when implementing an existing lizards ability, makes it easier to make new ones.
@@ -41,6 +44,10 @@ namespace UIStuff.Lizards
             // Zoop tongue (lizard also needs p.tongue = true in ConfigureBreed)
             IL.LizardTongue.ctor    += il => Patch(il, "ZoopLizard", LizardTrait.ZoopTongue);
             IL.Lizard.GrabInanimate += il => Patch(il, "ZoopLizard", LizardTrait.ZoopTongue);
+            // Swimmers
+            new ILHook(typeof(Lizard).GetMethod("get_Swimmer"), il => Patch(il, "Salamander", LizardTrait.Swimmer));
+            IL.LizardAI.ctor += il => Patch(il, "Salamander", LizardTrait.SwimmerLurkAI); 
+            IL.LizardAI.DetermineBehavior += il => Patch(il, "RedLizard", LizardTrait.Red);
         }
 
         private static void Patch(ILContext il, string typeField, LizardTrait trait)

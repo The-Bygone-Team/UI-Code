@@ -10,6 +10,7 @@ namespace UIStuff.Lizards
         public static readonly LizardCritob[] All =
         {
             new MarshmallowCritob(),
+            new SeafoamCritob(),
         };
 
         public static void RegisterAll()
