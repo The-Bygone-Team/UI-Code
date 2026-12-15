@@ -24,6 +24,7 @@ namespace UIStuff
             Content.Register(FoxCritob.AllVariants());
 
             Placed.PlacedRegistry.RegisterAll();
+            Lizards.LizardRegistry.RegisterAll();
 
             On.SandboxGameSession.SpawnEntity += SandboxGameSession_SpawnEntity;
 
