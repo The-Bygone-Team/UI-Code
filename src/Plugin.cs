@@ -80,6 +80,8 @@ namespace UIStuff
             FoxParams.Load();
 
             FoxAtlas.Load();
+
+            Placed.PlacedRegistry.LoadAtlases();
         }
     }
 }

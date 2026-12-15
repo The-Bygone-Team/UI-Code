@@ -12,5 +12,11 @@ namespace UIStuff.Placed
         {
             foreach (PlacedObjectDef def in All) def.Register();
         }
+
+        public static void LoadAtlases()
+        {
+            foreach (PlacedObjectDef def in All)
+                if (def.AtlasPath != null) Futile.atlasManager.LoadAtlas(def.AtlasPath);
+        }
     }
 }

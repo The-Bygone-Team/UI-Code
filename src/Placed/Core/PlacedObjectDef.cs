@@ -10,6 +10,8 @@ namespace UIStuff.Placed
 
         protected abstract Type ObjectType { get; }
 
+        public virtual string AtlasPath => null;
+
         public virtual void Register() => Pom.Pom.RegisterFullyManagedObjectType(Fields, ObjectType, Name, "UIStuff");
     }
 }

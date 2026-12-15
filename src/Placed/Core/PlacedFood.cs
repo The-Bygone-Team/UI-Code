@@ -17,8 +17,6 @@ namespace UIStuff.Placed
         protected abstract int DefaultMinCycles { get; }
         protected abstract int DefaultMaxCycles { get; }
 
-        public virtual string AtlasPath => null;
-
         public virtual string IconPath => null;
 
         public abstract PhysicalObject Realize(PlacedFoodAbstract abstr);
@@ -46,7 +44,6 @@ namespace UIStuff.Placed
 
         public override void LoadResources(RainWorld rainWorld)
         {
-            if (def.AtlasPath != null) Futile.atlasManager.LoadAtlas(def.AtlasPath);
             if (def.IconPath == null) return;
             Futile.atlasManager.LoadImage(def.IconPath);
             Icon = new SimpleIcon(def.IconPath, Color.white);
