@@ -8,6 +8,7 @@ namespace UIStuff
     [BepInPlugin(MOD_ID, "UI", "0.2.0")]
     [BepInDependency("slime-cubed.slugbase")]
     [BepInDependency("io.github.dual.fisobs")]
+    [BepInDependency("rwmodding.coreorg.pom")]
     class Plugin : BaseUnityPlugin
     {
         private const string MOD_ID = "styxnstonez.ui";
@@ -22,6 +23,7 @@ namespace UIStuff
 
             Content.Register(FoxCritob.AllVariants());
 
+            Placed.PlacedRegistry.RegisterAll();
             Lizards.LizardRegistry.RegisterAll();
 
             On.SandboxGameSession.SpawnEntity += SandboxGameSession_SpawnEntity;
@@ -79,6 +81,8 @@ namespace UIStuff
             FoxParams.Load();
 
             FoxAtlas.Load();
+
+            Placed.PlacedRegistry.LoadAtlases();
         }
     }
 }
