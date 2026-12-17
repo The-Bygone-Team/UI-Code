@@ -642,8 +642,6 @@ namespace UIStuff.Fox
         public float EyeInkTintFloor = 1f;
         public Color ColorHead = new Color(0x97 / 255f, 0x97 / 255f, 0x97 / 255f);
 
-        public Color IconColor = new Color(1f, 1f, 1f);
-
         public int PoseLogTicks = 80;
         public int FeetLogTicks = 40;
 
@@ -1791,8 +1789,6 @@ namespace UIStuff.Fox
             p.ColorLegLower = C(o, "color_leg_lower", p.ColorLegLower);
             p.EyeInkTintFloor = F(o, "eye_ink_tint_floor", p.EyeInkTintFloor);
             p.ColorHead = C(o, "color_head", p.ColorHead);
-
-            p.IconColor = C(o, "icon_color", p.IconColor);
 
             p.PoseLogTicks = I(o, "pose_log_ticks", p.PoseLogTicks);
             p.FeetLogTicks = I(o, "feet_log_ticks", p.FeetLogTicks);

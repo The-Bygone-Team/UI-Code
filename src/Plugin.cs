@@ -22,7 +22,7 @@ namespace UIStuff
 
             Content.Register(FoxCritob.AllVariants());
 
-            Lizards.LizardRegistry.RegisterAll();
+            Creatures.CreatureCritob.Register();
 
             On.SandboxGameSession.SpawnEntity += SandboxGameSession_SpawnEntity;
 

@@ -59,7 +59,7 @@ namespace UIStuff.Lizards
         public static bool Is(CreatureType actual, CreatureType wanted, int trait)
         {
             if (actual == wanted) return true;
-            foreach (LizardCritob c in LizardRegistry.All)
+            foreach (LizardCritob c in LizardCritob.LizardList)
                 if (c.Type == actual) return (c.Traits & (LizardTrait)trait) != 0;
             return false;
         }

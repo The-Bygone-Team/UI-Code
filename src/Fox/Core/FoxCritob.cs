@@ -1,13 +1,12 @@
 using System.Collections.Generic;
-using Fisobs.Core;
 using Fisobs.Creatures;
-using Fisobs.Sandbox;
+using UIStuff.Creatures;
 using UnityEngine;
 using CreatureType = CreatureTemplate.Type;
 
 namespace UIStuff.Fox
 {
-    sealed class FoxCritob : Critob
+    sealed class FoxCritob : CreatureCritob
     {
         public static readonly CreatureType MotherFoxTofu = new CreatureType("MotherFoxTofu", true);
 
@@ -34,19 +33,19 @@ namespace UIStuff.Fox
         {
             return new Critob[]
             {
-                new FoxCritob(MotherFoxTofu, variantId: "tofu", creatureName: "Tofu Fox"),
+                new FoxCritob(MotherFoxTofu, variantId: "tofu", creatureName: "Tofu Fox", iconColor: new Color32(0xB4, 0xB0, 0xBC, 0xFF)),
 
-                new FoxCritob(MotherFoxMilk, variantId: "milk", creatureName: "Milk Fox"),
+                new FoxCritob(MotherFoxMilk, variantId: "milk", creatureName: "Milk Fox", iconColor: new Color32(0xE4, 0xDF, 0xD2, 0xFF)),
 
-                new FoxCritob(MotherFoxPopcorn,  variantId: "popcorn",  creatureName: "Popcorn Fox"),
-                new FoxCritob(MotherFoxCorn,     variantId: "corn",     creatureName: "Corn Fox"),
-                new FoxCritob(MotherFoxCherry,   variantId: "cherry",   creatureName: "Cherry Fox"),
-                new FoxCritob(MotherFoxMushroom, variantId: "mushroom", creatureName: "Mushroom Fox"),
-                new FoxCritob(MotherFoxPotato,   variantId: "potato",   creatureName: "Potato Fox"),
+                new FoxCritob(MotherFoxPopcorn,  variantId: "popcorn",  creatureName: "Popcorn Fox", iconColor: new Color32(0xF0, 0xD8, 0xB4, 0xFF)),
+                new FoxCritob(MotherFoxCorn,     variantId: "corn",     creatureName: "Corn Fox", iconColor: new Color32(0xE6, 0xBB, 0x54, 0xFF)),
+                new FoxCritob(MotherFoxCherry,   variantId: "cherry",   creatureName: "Cherry Fox", iconColor: new Color32(0xE0, 0x30, 0x18, 0xFF)),
+                new FoxCritob(MotherFoxMushroom, variantId: "mushroom", creatureName: "Mushroom Fox", iconColor: new Color32(0xD8, 0xD8, 0xD8, 0xFF)),
+                new FoxCritob(MotherFoxPotato,   variantId: "potato",   creatureName: "Potato Fox", iconColor: new Color32(0xA1, 0x7B, 0x52, 0xFF)),
 
-                new FoxCritob(MotherFoxToby,     variantId: "toby",     creatureName: "Toby Fox"),
+                new FoxCritob(MotherFoxToby,     variantId: "toby",     creatureName: "Toby Fox", iconColor: new Color32(0xD8, 0xD8, 0xD8, 0xFF)),
 
-                new FoxCritob(MotherFoxTrain,    variantId: "train",    creatureName: "Train Fox"),
+                new FoxCritob(MotherFoxTrain,    variantId: "train",    creatureName: "Train Fox", iconColor: new Color32(0x3B, 0x00, 0x34, 0xFF)),
             };
         }
 
@@ -78,26 +77,14 @@ namespace UIStuff.Fox
 
         public readonly string VariantId;
 
-        private FoxCritob(CreatureType type, string variantId, string creatureName) : base(type)
+        private FoxCritob(CreatureType type, string variantId, string creatureName, Color iconColor)
+            : base(type, creatureName, iconColor, killScore: 4)
         {
             VariantId = variantId;
-            CreatureName = creatureName;
             FoxTypes[type] = variantId;
-
-            ShelterDanger = ShelterDanger.Hostile;
-
-            RegisterUnlock(KillScore.Configurable(4),
-                           new MultiplayerUnlocks.SandboxUnlockID(type.value, true),
-                           parent: MultiplayerUnlocks.SandboxUnlockID.Slugcat);
         }
 
         public FoxBreedParams Params => FoxParams.For(VariantId);
-
-        public override void LoadResources(RainWorld rainWorld)
-        {
-            string iconName = Ext.IconAtlasName(Type.value);
-            Icon = new SimpleIcon(iconName, Params.IconColor);
-        }
 
         public override CreatureTemplate CreateTemplate()
         {
