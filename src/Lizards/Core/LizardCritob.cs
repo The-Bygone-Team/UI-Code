@@ -13,6 +13,7 @@ namespace UIStuff.Lizards
         public static readonly LizardCritob[] LizardList =
         {
             new MarshmallowCritob(),
+            new PinkFurCritob(),
         };
 
         public static new void Register()
@@ -52,8 +53,7 @@ namespace UIStuff.Lizards
             t.type = Type;
             t.name = Type.value;
 
-            t.doPreBakedPathing = false;
-            t.preBakedPathingAncestor = baseTemplate.doPreBakedPathing ? baseTemplate : baseTemplate.preBakedPathingAncestor;
+            ShareBasePathing(t, baseTemplate);
 
             var p = (LizardBreedParams)t.breedParameters;
             p.template = Type;
@@ -75,7 +75,6 @@ namespace UIStuff.Lizards
 
         public override CreatureType ArenaFallback() => BaseBreed;
 
-        protected override string IconSprite => CreatureSymbol.SpriteNameOfCreature(
-            new IconSymbol.IconSymbolData(BaseBreed, AbstractPhysicalObject.AbstractObjectType.Creature, 0));
+        protected override string IconSprite => VanillaIcon(BaseBreed);
     }
 }

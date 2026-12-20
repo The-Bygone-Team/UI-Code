@@ -18,6 +18,7 @@ namespace UIStuff.Creatures
         {
             Lizards.LizardCritob.Register();
             LongLegs.BabyLongLegsCritob.Register();
+            LanternMice.FurLanternMouseCritob.Register();
         }
 
         protected CreatureCritob(CreatureType type, string creatureName, Color iconColor, int killScore)
@@ -33,6 +34,15 @@ namespace UIStuff.Creatures
         }
 
         protected virtual string IconSprite => Ext.IconAtlasName(Type.value);
+
+        protected static string VanillaIcon(CreatureType type) => CreatureSymbol.SpriteNameOfCreature(
+            new IconSymbol.IconSymbolData(type, AbstractPhysicalObject.AbstractObjectType.Creature, 0));
+
+        protected static void ShareBasePathing(CreatureTemplate t, CreatureTemplate baseTemplate)
+        {
+            t.doPreBakedPathing = false;
+            t.preBakedPathingAncestor = baseTemplate.doPreBakedPathing ? baseTemplate : baseTemplate.preBakedPathingAncestor;
+        }
 
         protected void CopyRelationshipsFrom(CreatureType source)
         {

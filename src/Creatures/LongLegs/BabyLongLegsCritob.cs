@@ -49,8 +49,5 @@ namespace UIStuff.LongLegs
         public override Creature CreateRealizedCreature(AbstractCreature acrit) => new BabyLongLegs(acrit, acrit.world);
 
         public override CreatureType ArenaFallback() => CreatureType.Spider;
-
-        protected override string IconSprite => CreatureSymbol.SpriteNameOfCreature(
-            new IconSymbol.IconSymbolData(CreatureType.DaddyLongLegs, AbstractPhysicalObject.AbstractObjectType.Creature, 0));
     }
 }

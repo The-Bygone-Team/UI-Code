@@ -33,6 +33,12 @@ namespace UIStuff.Lizards
             }
         }
 
+        public override void Reset()
+        {
+            head.Reset(owner.bodyChunks[0].pos);
+            base.Reset();
+        }
+
         protected virtual int? AddCosmetics(int num) => null;
     }
 }
