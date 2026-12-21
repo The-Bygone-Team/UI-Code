@@ -13,7 +13,10 @@ namespace UIStuff.Creatures
         private readonly FurSettings set;
         private readonly float length;
         private readonly float[] along, around, lie;
-        private readonly Vector2[] tip, lastTip, vel;
+        private const float RaiseSpeed = 1f / 60f;
+
+        private readonly Vector2[] offset, lastOffset, vel;
+        private float raise;
 
         public int SpriteCount => set.Count;
 
@@ -24,8 +27,8 @@ namespace UIStuff.Creatures
             along = new float[set.Count];
             around = new float[set.Count];
             lie = new float[set.Count];
-            tip = new Vector2[set.Count];
-            lastTip = new Vector2[set.Count];
+            offset = new Vector2[set.Count];
+            lastOffset = new Vector2[set.Count];
             vel = new Vector2[set.Count];
 
             Random.State state = Random.state;
@@ -47,21 +50,22 @@ namespace UIStuff.Creatures
             outward = Vector2.Lerp(back, side * Mathf.Sign(across), Mathf.Abs(across));
         }
 
-        private Vector2 RestTip(int i, IFurBody body, float raised, out Vector2 root)
+        private Vector2 RestOffset(int i, IFurBody body)
         {
-            body.FurAnchor(along[i], around[i], 1f, out root, out Vector2 outward, out Vector2 back);
-            return root + Vector2.Lerp(outward, back, Mathf.Pow(lie[i], Mathf.Lerp(1f, 15f, raised))).normalized * length;
+            body.FurAnchor(along[i], around[i], 1f, out _, out Vector2 outward, out Vector2 back);
+            return Vector2.Lerp(outward, back, Mathf.Pow(lie[i], Mathf.Lerp(1f, 15f, raise))).normalized * length;
         }
 
         public void Update(IFurBody body, float raised = 0f)
         {
+            raise = Mathf.MoveTowards(raise, raised, RaiseSpeed);
             for (int i = 0; i < set.Count; i++)
             {
-                Vector2 target = RestTip(i, body, raised, out Vector2 root);
-                lastTip[i] = tip[i];
-                vel[i] = (vel[i] + (target - tip[i]) * Mathf.Lerp(0.1f, 0.5f, set.Stiffness)) * 0.7f;
-                vel[i] += Custom.RNV() * (6f * raised);
-                tip[i] = root + (tip[i] + vel[i] - root).normalized * length;
+                Vector2 target = RestOffset(i, body);
+                lastOffset[i] = offset[i];
+                vel[i] = (vel[i] + (target - offset[i]) * Mathf.Lerp(0.1f, 0.5f, set.Stiffness)) * 0.7f;
+                vel[i] += Custom.RNV() * (raise * Random.value * 2f);
+                offset[i] = (offset[i] + vel[i]).normalized * length;
             }
         }
 
@@ -69,7 +73,7 @@ namespace UIStuff.Creatures
         {
             for (int i = 0; i < set.Count; i++)
             {
-                tip[i] = lastTip[i] = RestTip(i, body, 0f, out _);
+                offset[i] = lastOffset[i] = RestOffset(i, body);
                 vel[i] = Vector2.zero;
             }
         }
@@ -85,7 +89,7 @@ namespace UIStuff.Creatures
             for (int i = 0; i < set.Count; i++)
             {
                 body.FurAnchor(along[i], around[i], timeStacker, out Vector2 root, out Vector2 outward, out Vector2 back);
-                Vector2 dir = Vector2.Lerp(lastTip[i], tip[i], timeStacker) - root;
+                Vector2 dir = Vector2.Lerp(lastOffset[i], offset[i], timeStacker);
                 FSprite sprite = sprites[start + i];
                 sprite.SetPosition(root - camPos);
                 sprite.rotation = Mathf.Atan2(dir.x, dir.y) * Mathf.Rad2Deg;

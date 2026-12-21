@@ -15,7 +15,7 @@ namespace UIStuff.Lizards
         {
             fur = new CreatureFur(set, lGraphics.lizard.abstractCreature.ID.RandomSeed);
             numberOfSprites = fur.SpriteCount;
-            spritesOverlap = SpritesOverlap.BodySurface;
+            spritesOverlap = SpritesOverlap.BehindHead;
         }
 
         public void FurAnchor(float along, float around, float timeStacker, out Vector2 root, out Vector2 outward, out Vector2 back)

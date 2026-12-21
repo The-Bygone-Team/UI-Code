@@ -7,12 +7,10 @@ namespace UIStuff.LanternMice
     sealed class FurLanternMouseGraphics : MouseGraphics, IFurBody
     {
         public static readonly Color LitBody = new Color(204f / 255f, 245f / 255f, 1f);
-        private static readonly Color DarkBody = new Color(15f / 255f, 30f / 255f, 37f / 255f);
-        private static readonly Color DarkFurTint = new Color(DarkBody.r / LitBody.r, DarkBody.g / LitBody.g, DarkBody.b / LitBody.b);
-        private static readonly Color DarkEyeRing = new Color(0f, 215f / 255f, 1f);
+        private const float DarkSaturation = 0.42f, DarkLightness = 0.1f;
+        private const float EyeRingSaturation = 1f, EyeRingLightness = 0.5f;
         private const float LightsOutSpeed = 0.1f;
         private const float BodyShare = 0.43f;
-        private const float TailRad = 1.5f;
 
         private static readonly FurSettings Fur = new FurSettings
         {
@@ -39,7 +37,7 @@ namespace UIStuff.LanternMice
             Vector2 a = onBody ? ChunkPos(0, timeStacker) : rear;
             Vector2 b = onBody ? rear : Vector2.Lerp(tail.lastPos, tail.pos, timeStacker);
             float t = onBody ? along / BodyShare : (along - BodyShare) / (1f - BodyShare);
-            float rad = onBody ? Mathf.Lerp(mouse.bodyChunks[0].rad, mouse.bodyChunks[1].rad, t) : Mathf.Lerp(mouse.bodyChunks[1].rad, TailRad, t);
+            float rad = onBody ? Mathf.Lerp(mouse.bodyChunks[0].rad, mouse.bodyChunks[1].rad, t) : Mathf.Lerp(mouse.bodyChunks[1].rad, tail.rad, t);
             back = (b - a).normalized;
             float facing = -Mathf.Lerp(lastProfileFac, profileFac, timeStacker);
             CreatureFur.WrapAround(Vector2.Lerp(a, b, t), rad, back, around, facing, out root, out outward);
@@ -84,18 +82,20 @@ namespace UIStuff.LanternMice
         {
             base.DrawSprites(sLeaser, rCam, timeStacker, camPos);
             float dark = Mathf.Max(Mathf.Lerp(lastLightsOut, lightsOut, timeStacker), 1f - Battery);
-            Recolour(sLeaser.sprites, dark);
-            fur.DrawSprites(sLeaser.sprites, TotalSprites, this, timeStacker, camPos, Color.Lerp(Color.white, DarkFurTint, dark));
+            Color body = Recolour(sLeaser.sprites, dark);
+            fur.DrawSprites(sLeaser.sprites, TotalSprites, this, timeStacker, camPos, body);
         }
 
-        private void Recolour(FSprite[] sprites, float dark)
+        private Color Recolour(FSprite[] sprites, float dark)
         {
-            Color body = Color.Lerp(LitBody, DarkBody, dark);
+            float hue = mouse.iVars.color.hue;
+            Color body = Color.Lerp(BodyColor, new HSLColor(hue, DarkSaturation, DarkLightness).rgb, dark);
+            Color eyeRing = new HSLColor(hue, EyeRingSaturation, EyeRingLightness).rgb;
             sprites[HeadSprite].color = body;
             for (int i = 0; i < 2; i++)
             {
                 sprites[BodySprite(i)].color = body;
-                sprites[EyeASprite(i)].color = Color.Lerp(sprites[EyeASprite(i)].color, DarkEyeRing, dark);
+                sprites[EyeASprite(i)].color = Color.Lerp(sprites[EyeASprite(i)].color, eyeRing, dark);
                 sprites[EyeBSprite(i)].color = Color.Lerp(sprites[EyeBSprite(i)].color, Color.white, dark);
                 for (int j = 0; j < 2; j++)
                 {
@@ -103,6 +103,7 @@ namespace UIStuff.LanternMice
                     sprites[BackSpotSprite(i, j)].color = body;
                 }
             }
+            return body;
         }
     }
 }
